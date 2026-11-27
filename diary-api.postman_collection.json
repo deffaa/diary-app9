@@ -1,0 +1,69 @@
+{
+  "info": {
+    "name": "Diary API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "1. Test Server",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "2. GET Semua Diary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/diaries"
+      }
+    },
+    {
+      "name": "3. GET Satu Diary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/diaries/1"
+      }
+    },
+    {
+      "name": "4. POST Tambah Diary",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar CRUD\",\n  \"diary_date\": \"2026-11-24\",\n  \"body\": \"Hari ini belajar REST API menggunakan Express dan MySQL.\",\n  \"mood\": \"😊\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/diaries"
+      }
+    },
+    {
+      "name": "5. PUT Ubah Diary",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar CRUD dan API\",\n  \"diary_date\": \"2026-11-24\",\n  \"body\": \"Hari ini memahami proses update data melalui REST API.\",\n  \"mood\": \"🤓\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/diaries/1"
+      }
+    },
+    {
+      "name": "6. DELETE Hapus Diary",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/diaries/1"
+      }
+    }
+  ]
+}
